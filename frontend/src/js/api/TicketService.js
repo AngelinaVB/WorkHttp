@@ -3,13 +3,42 @@
  *  Содержит методы для отправки запросов на сервер и получения ответов
  * */
 export default class TicketService {
-  list(callback) {}
+  constructor(url) {
+    this.url = url;
+  }
 
-  get(id, callback) {}
+  list(callback) {
+    fetch(this.url)
+      .then(response => response.json())
+      .then(data => callback(null, data))
+      .catch(error => callback(error));
+  }
 
-  create(data, callback) {}
+  get(id, callback) {
+    fetch(`${this.url}/${id}`)
+      .then(response => response.json())
+      .then(data => callback(null, data))
+      .catch(error => callback(error));
+  }
 
-  update(id, data, callback) {}
+  create(data, callback) {
+    fetch(`${this.url}/${data}`)
+      .then(response => response.json())
+      .then(data => callback(null, data))
+      .catch(error => callback(error));
+  }
 
-  delete(id, callback) {}
+  update(id, data, callback) {
+    fetch(`${this.url}/${data}/${id}`)
+      .then(response => response.json())
+      .then(data => callback(null, data))
+      .catch(error => callback(error));
+  }
+
+  delete(id, callback) {
+    fetch(`${this.url}/${id}`)
+      .then(response => response.json())
+      .then(data => callback(null, data))
+      .catch(error => callback(error));
+  }
 }

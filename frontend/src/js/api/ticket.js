@@ -1,4 +1,4 @@
-import form from './form.js';
+import TicketForm from './TicketForm.js';
 
 export default class Ticket {
     constructor(obj) {
@@ -6,7 +6,7 @@ export default class Ticket {
         this.name = obj.name;
         this.description = obj.description;
         this.status = obj.status;
-        this.created = obj.status;
+        this.created = obj.created;
         this.elementInDOM = null;
         this.modal = null;
         this.parentList = null;

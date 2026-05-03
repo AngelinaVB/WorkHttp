@@ -83,7 +83,7 @@ app.use(async (request, response) => {
       }
       break;
     }
-    case "deleteById": {
+    case "deleteTicketById": {
       const ticket = tickets.find((ticket) => ticket.id === id);
       if (ticket) {
         tickets = tickets.filter((ticket) => ticket.id !== id);
@@ -98,7 +98,7 @@ app.use(async (request, response) => {
       }
       break;
     }
-    case "updateById": {
+    case "editTicket": {
       const ticket = tickets.find((ticket) => ticket.id === id);
       const updateData = request.body;
       if (ticket) {

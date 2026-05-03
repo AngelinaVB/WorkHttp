@@ -1,6 +1,6 @@
-import TicketsList from './ticketslist';
-import Modal from './modal';
-import Form from './form';
+import TicketsList from './TicketsList';
+import TicketView from './TicketView';
+import TicketForm from './TicketForm';
 
 import HelpDesk from './HelpDesk';
 import TicketService from './TicketService';
